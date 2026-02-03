@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0b0b0b; /* sağdaki gri alanı da siyaha çevirir */
+}
+
+/* Vite template kalıntılarını kesin iptal */
+#root {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}

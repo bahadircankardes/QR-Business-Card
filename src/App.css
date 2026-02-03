@@ -1,0 +1,210 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.qr-page {
+  min-height: 100vh;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #0b0b0b;
+  color: #fff;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial;
+}
+
+.qr-card {
+  width: min(720px, 100%);
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.qr-header h1 {
+  margin: 6px 0 6px;
+  font-size: 28px;
+}
+
+.qr-sub {
+  margin: 0 0 10px;
+  opacity: 0.86;
+  line-height: 1.45;
+  font-size: 14px;
+}
+
+.qr-error {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 0, 0, 0.14);
+  border: 1px solid rgba(255, 0, 0, 0.22);
+}
+
+.qr-form {
+  display: grid;
+  gap: 10px;
+}
+
+.qr-input {
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  outline: none;
+}
+
+.qr-input:focus {
+  border-color: rgba(70, 160, 255, 0.7);
+  box-shadow: 0 0 0 4px rgba(70, 160, 255, 0.15);
+}
+
+.qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ... senin mevcut css’in devamı ... */
+
+.qr-btn {
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.05s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.qr-btn:active {
+  transform: scale(0.99);
+}
+
+.qr-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ✅ Tüm aktif butonlar mavi */
+.qr-btn:not(:disabled) {
+  background: rgba(56, 140, 255, 0.9);
+  border-color: rgba(56, 140, 255, 0.9);
+  color: #08121f;
+  font-weight: 700;
+}
+
+/* ✅ Temizle kırmızı kalsın (maviyi override eder) */
+.qr-btn.danger:not(:disabled) {
+  background: rgba(255, 80, 80, 0.22);
+  border-color: rgba(255, 80, 80, 0.45);
+  color: #fff;
+  font-weight: 700;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  opacity: 0.9;
+}
+
+.link-box {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.link-hint {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.link-value {
+  word-break: break-all;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.qr-box {
+  margin-top: 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 240px;
+}
+
+.qr-canvas {
+  display: block;
+}
+
+.qr-note {
+  margin-top: 12px;
+  opacity: 0.75;
+  line-height: 1.45;
+  font-size: 13px;
+}
+
+.qr-note.center {
+  margin: 0;
+  text-align: center;
+}
+
+.qr-toast {
+  position: sticky;
+  top: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  text-align: center;
+}
