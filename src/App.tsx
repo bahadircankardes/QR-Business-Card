@@ -17,14 +17,29 @@ type CountryOption = { label: string; code: string };
 
 const COUNTRY_OPTIONS: CountryOption[] = [
   { label: "TR (+90)", code: "90" },
+
   { label: "US/CA (+1)", code: "1" },
   { label: "UK (+44)", code: "44" },
+
   { label: "DE (+49)", code: "49" },
   { label: "FR (+33)", code: "33" },
+  { label: "IT (+39)", code: "39" },
+  { label: "ES (+34)", code: "34" },
   { label: "NL (+31)", code: "31" },
+  { label: "BE (+32)", code: "32" },
+  { label: "CH (+41)", code: "41" },
+  { label: "AT (+43)", code: "43" },
+  { label: "SE (+46)", code: "46" },
+  { label: "NO (+47)", code: "47" },
+  { label: "DK (+45)", code: "45" },
+  { label: "GR (+30)", code: "30" },
+
   { label: "AE (+971)", code: "971" },
   { label: "SA (+966)", code: "966" },
   { label: "QA (+974)", code: "974" },
+
+  { label: "AU (+61)", code: "61" },
+  { label: "NZ (+64)", code: "64" },
 ];
 
 const esc = (s: string) =>
@@ -62,6 +77,7 @@ function normalizePhoneForVCard(rawPhone: string, countryCode: string) {
   const trimmed = (rawPhone || "").trim();
   if (!trimmed) return "";
 
+  // Kullanıcı numarayı zaten + ile girdiyse aynen uluslararası kabul et
   if (trimmed.startsWith("+")) {
     const plusDigits = "+" + digitsOnly(trimmed);
     return plusDigits === "+" ? "" : plusDigits;
@@ -70,8 +86,26 @@ function normalizePhoneForVCard(rawPhone: string, countryCode: string) {
   let d = digitsOnly(trimmed);
   if (!d) return "";
 
-  // ✅ TR seçiliyse ve 0 ile başlıyorsa 0’ı at: 0555... -> 555...
-  if (countryCode === "90" && d.startsWith("0")) d = d.slice(1);
+  // Yerel numarada baştaki 0'ın uluslararası formatta atıldığı ülkeler
+const countriesWithTrunkZero = [
+  "90",  // TR
+  "44",  // UK
+  "49",  // DE
+  "33",  // FR
+  "31",  // NL
+  "32",  // BE
+  "41",  // CH
+  "43",  // AT
+  "46",  // SE
+  "971", // AE
+  "966", // SA
+  "61",  // AU
+  "64",  // NZ
+];
+
+  if (countriesWithTrunkZero.includes(countryCode) && d.startsWith("0")) {
+    d = d.slice(1);
+  }
 
   return `+${countryCode}${d}`;
 }
@@ -360,7 +394,7 @@ const makeLink = () => {
                 {/* ✅ Placeholder */}
                 <input
                   className="qr-input"
-                  placeholder="Telefon (5xx xxx xx xx)"
+                  placeholder="Telefon numarası"
                   value={form.phone}
                   onChange={onChange("phone")}
                   inputMode="tel"
